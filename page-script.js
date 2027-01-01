@@ -2,6 +2,7 @@
 var uploadDecklistTxt = document.getElementById("uploadDecklistTxt");
 var uploadDecklistTxtLabel = document.getElementById("uploadDecklistTxtLabel");
 var generatePDFButton = document.getElementById("buttonGenerate");
+var PDFElement = document.getElementById('pdf');
 // #endregion
 
 // #region CUSTOM ADD_ROW FUNCTIONS
@@ -309,6 +310,15 @@ function readDeckListPaste(event) {
 // #endregion
 
 // #region DRAWING PDF
+
+// Bytes to Blob conversion helper (for Edge/Chrome compatability):
+function bytesToBlobShow(bytes) {
+    // Function adapted from: https://stackoverflow.com/questions/55496361/microsoft-edge-doesnt-display-pdf-in-iframe-with-src-dataapplication-pdf
+    var blob = new Blob([bytes], { type: 'application/pdf' });
+    blob = window.URL.createObjectURL(blob);
+    PDFElement.src = blob;
+}
+
 // Current Pokemon static asset form link: "http://www.pokemon.com/static-assets/content-assets/cms2/pdf/play-pokemon/rules/play-pokemon-deck-list-85x11.pdf"
 // Setting up variables for the decklist PDF:
 var PDFDocument = PDFLib.PDFDocument;
@@ -326,8 +336,8 @@ async function createPdf() {
     // Adding fonts to PDF:
     const HelveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica)
     // Saving and showing the base PDF:
-    const pdfDataUri = await pdfDoc.saveAsBase64({ dataUri: true });
-    document.getElementById('pdf').src = pdfDataUri;
+    const pdfBytes = await pdfDoc.save();
+    bytesToBlobShow(pdfBytes);
     return [pdfDoc, HelveticaFont];
 }
 const pdfInitialization = await createPdf();
@@ -444,7 +454,7 @@ async function setPDFEdits() {
         drawRowY -= drawRowYDecrement;
     }
     // Saving and showing the PDF:
-    const pdfDataUri = await newDecklistPDF.saveAsBase64({ dataUri: true });
-    document.getElementById('pdf').src = pdfDataUri;
+    const pdfBytes = await newDecklistPDF.save();
+    bytesToBlobShow(pdfBytes);
 }
 // #endregion
