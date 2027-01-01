@@ -1,0 +1,360 @@
+/* BOXES AND DIVS */
+body {
+    background-color: slategray;
+}
+
+#mainBox {
+    padding: 0;
+    margin: 10px;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    height: 95vh;
+    width: calc(100% - 20px);
+}
+
+#pdfEditor {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    height: 100%;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+#pdfViewer {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    width: 50%;
+    height: 100%;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Inside the pdfEditor side (left) - from top to bottom: */
+#titleLine {
+    padding: 0;
+    margin: 0;
+}
+
+#titleDescription {
+    margin-top: -15px;
+    color: lightgoldenrodyellow;
+}
+
+#loadingArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+}
+
+.formBox {
+    padding: 5px;
+    margin-top: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    width: calc(100% - 40px);
+    max-width: calc(100% - 40px);
+    min-width: calc(100% - 40px);
+    box-shadow: 1px 1px 10px 1px black;
+    border-radius: 5px;
+    background-color: #aec6cf;
+}
+
+.formBoxContent {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.buttonGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+    margin: auto;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    max-height: fit-content;
+    min-height: fit-content;
+}
+
+/* TEXT FORMATTING */
+h1 {
+    font-family: "Bitcount Single", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+        "slnt" 0,
+        "CRSV" 0.5,
+        "ELSH" 0,
+        "ELXP" 0;
+    padding: 2px;
+    margin: 0;
+}
+
+.tabulator, h5, p, label, input, button, th, td {
+    font-family: "Spline Sans Mono", monospace;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-weight: 200;
+}
+
+.tabulator, p, label, input, button, th, td {
+    font-size: 15px;
+    padding: 0;
+    margin: 0;
+}
+
+h5 {
+    display: inline-block;
+    color: moccasin;
+}
+
+.bold {
+    font-weight: 600;
+}
+
+/* INPUTS */
+input {
+    border-radius: 5px;
+}
+
+.inlineRadio {
+    display: inline;
+    margin-right: 10px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+}
+
+button, .buttonForUpload {
+    border-radius: 5px;
+    padding: 5px;
+    background-color: #D3D3D3;
+    border: 2px solid slategray;
+}
+
+button:hover, .buttonForUpload:hover {
+    cursor: pointer;
+    border-color: black;
+}
+
+input:invalid {
+  border: red solid 3px;
+}
+
+/* Hiding hack: https://medium.com/web-dev-survey-from-kyoto/the-visually-hidden-technique-303f8e2bd409 */
+.visualHideInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visualHideInput:focus + .buttonForUpload {
+  border-color: blue;
+}
+
+/* TABULATOR */
+/* Button columns have no border on their headers: */
+.tabulator .tabulator-header .tabulator-col.buttonColumn {
+    border: none !important;
+}
+
+/* Remove default row hover highlight: */
+.tabulator .tabulator-row:hover {
+    background-color: transparent !important;
+}
+
+/* Add hover highlight to individual cells: */
+.tabulator .tabulator-row .tabulator-cell:hover {
+    background-color: #aee6fc !important;
+    cursor: pointer;
+}
+
+/* METALLIC EFFECTS */
+/* For the moving metal text effect: https://ibelick.com/blog/creating-metallic-effect-with-css and https://stackoverflow.com/questions/55989735/responsive-shine-animation-using-linear-gradient-as-background */
+.metalText {
+    display: inline-block;
+    background: repeating-linear-gradient(
+        45deg,
+        #999 2.5%,
+        #fff 5%,
+        #ccc 15%,
+        #ddd 25%,
+        #ccc 35%,
+        #fff 40%,
+        #999 47.5%
+    );
+    background-size: 200% 200%;
+    background-position-x: 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: shine 15s ease infinite; 
+}
+
+@keyframes shine {
+  0% {
+    background-position-x: 100%;
+  }
+
+  20% {
+    background-position-x: 0%;
+  }
+
+  100% {
+    background-position-x: 0%;
+  }
+}
+
+/* For the spinner; example from: https://www.metallicss.com/ */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes inverseRotate {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+.metallicSpinner {
+    --convexity: 3;
+    font-size: 0.8em;
+    animation: 1s linear infinite rotate;
+    border-radius: 1.25em;
+    clip-path: polygon(
+        100% 50%,
+        100% 100%,
+        0 100%,
+        0 0,
+        100% 0,
+        100% 50%,
+        85% 50%,
+        50% 50%,
+        50% 15%,
+        45.65% 15.27%,
+        42.21% 15.88%,
+        38.85% 16.82%,
+        35.6% 18.1%,
+        32.5% 19.69%,
+        29.57% 21.58%,
+        26.84% 23.76%,
+        24.34% 26.19%,
+        22.1% 28.87%,
+        20.13% 31.75%,
+        18.47% 34.81%,
+        17.11% 38.03%,
+        16.08% 41.36%,
+        15.39% 44.78%,
+        15.04% 48.26%,
+        15.04% 51.74%,
+        15.39% 55.22%,
+        16.08% 58.64%,
+        17.11% 61.97%,
+        18.47% 65.19%,
+        20.13% 68.25%,
+        22.1% 71.13%,
+        24.34% 73.81%,
+        26.84% 76.24%,
+        29.57% 78.42%,
+        32.5% 80.31%,
+        35.6% 81.9%,
+        38.85% 83.18%,
+        42.21% 84.12%,
+        45.65% 84.73%,
+        49.13% 84.99%,
+        52.62% 84.9%,
+        56.08% 84.47%,
+        59.48% 83.69%,
+        62.79% 82.58%,
+        65.97% 81.15%,
+        68.99% 79.4%,
+        71.82% 77.36%,
+        74.44% 75.06%,
+        76.81% 72.5%,
+        78.92% 69.72%,
+        80.74% 66.74%,
+        82.25% 63.6%,
+        83.45% 60.32%,
+        84.31% 56.94%,
+        84.83% 53.48%,
+        85% 50%,
+        50% 50%,
+        100% 50%,
+        100% 0%,
+        50% 0%,
+        50% 50%
+    );
+    display: inline-block;
+    height: 2.5em;
+    margin: 0.5em;
+    width: 2.5em;
+}
+
+.metallicSpinner .metallicss {
+    animation: 1s linear infinite inverseRotate;
+    border-radius: 1.25em;
+    box-shadow: none !important;
+    display: inline-block;
+    height: 2.5em;
+    margin: 0 1.5em 0 0;
+    width: 2.5em;
+    backface-visibility: hidden; 
+    -webkit-backface-visibility: hidden;
+}
+
+/* MEDIA QUERIES */
+@media all and (orientation: portrait), (max-aspect-ratio: 1.2) {
+    #mainBox {
+        flex-direction: column;
+        height: auto;
+    }
+
+    #pdfEditor {
+        height: 100%;
+        width: 100%;
+        margin-bottom: 5px;
+        overflow: visible;
+    }
+
+    #pdfViewer {
+        height: 75vh;
+        width: 100%;
+        overflow: visible;
+    }
+}

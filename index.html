@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="author" content="Simran Thind" />
+		<meta
+			name="description"
+			content="Pokélist is a tool that helps fill out Play! Pokémon (TCG) deck list forms."
+		/>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Pokélist</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Spline+Sans+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+		<!-- Metallic CSS Library -->
+		<script type="module" src="https://unpkg.com/metallicss@4.0.3/dist/metallicss.min.js"></script>
+		<!-- pdf-lib Library -->
+		<script src="https://unpkg.com/pdf-lib@1.4.0/dist/pdf-lib.min.js"></script>
+		<!-- Tabulator Library -->
+		<link href="https://unpkg.com/tabulator-tables@6.6.1/dist/css/tabulator.min.css" rel="stylesheet">
+		<script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.6.1/dist/js/tabulator.min.js"></script>
+		<!-- My own styling and JS -->
+		<link rel="stylesheet" href="page-styles.css" />
+		<script type="module" src="/page-script.js"></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</head>
+	<body>
+		<div id="mainBox">
+			<div id="pdfEditor">
+				<div id="titleLine"><h1 class="metalText">Pokélist</h1> <h5><i>v1.0</i></h5></div>
+				<p id="titleDescription">Welcome! Use this tool to help fill out Play! Pokémon decklist forms. Supports importing PTCGL and Limitless decklist formats. Handmade by <a class="metalText" href="https://simranthind.me/" target="_blank">Simran Thind</a>.</p>
+				<noscript>
+					<div id="noscriptContent">
+						<p>This site would look and work a lot better with JavaScript being able to run. Please enable running all scripts for this website in your browser.</p>
+					</div>
+				</noscript>
+				<div class="formBox">
+					<p class="formBoxTitle bold">Format</p>
+					<form class="formBoxContent">
+						<fieldset>
+							<div class="formBoxItem inlineRadio">
+								<!-- Standard format is by default checked -->
+								<input type="radio" id="formatStandard" name="format" checked="checked">
+								<label for="formatStandard">Standard</label>
+							</div>
+							<div class="formBoxItem inlineRadio">
+								<input type="radio" id="formatExpanded" name="format">
+								<label for="formatExpanded">Expanded</label>
+							</div>
+						</fieldset>
+					</form>
+				</div>
+				<div class="formBox">
+					<p class="formBoxTitle bold">Personal Info</p>
+					<form class="formBoxContent">
+						<div class="formBoxItem">
+							<label for="playerName">Player Name:</label><br>
+  							<input type="text" id="playerName" name="playerName" placeholder="My Name" pattern="^\D*$">
+						</div>
+						<div class="formBoxItem">
+							<label for="playerID">Player ID:</label><br>
+  							<input type="text" id="playerID" name="playerID" placeholder="0000000000" pattern="^\d{1,10}$">
+						</div>
+						<div class="formBoxItem">
+							<label for="playerDOB">Date of Birth:</label><br>
+  							<input type="text" id="playerDOB" name="playerDOB" placeholder="MM/DD/YYYY" pattern="\d{2}/\d{2}/\d{4}">
+						</div>
+					</form>
+				</div>
+				<div class="formBox">
+					<p class="formBoxTitle bold">Age Division</p>
+					<form class="formBoxContent">
+						<fieldset>
+							<div class="formBoxItem inlineRadio">
+								<input type="radio" id="divisionJunior" name="division">
+								<label for="divisionJunior">Junior</label>
+							</div>
+							<div class="formBoxItem inlineRadio">
+								<input type="radio" id="divisionSenior" name="division">
+								<label for="divisionSenior">Senior</label>
+							</div>
+							<div class="formBoxItem inlineRadio">
+								<!-- Masters is by default checked -->
+								<input type="radio" id="divisionMasters" name="division" checked="checked">
+								<label for="divisionMasters">Masters</label>
+							</div>
+						</fieldset>
+					</form>
+				</div>
+				<div class="buttonGroup">
+					<input type="file" accept=".txt" id="uploadDecklistTxt" class="visualHideInput"/>
+					<label id="uploadDecklistTxtLabel" for="uploadDecklistTxt" class="buttonForUpload metallicss">⬆️Import Deck List File</label>
+					<button class="metallicss" id="buttonPaste">📋Paste Deck List Text</button>
+				</div>
+				<div id="loadingArea" style="display:none">
+					<span style="filter: drop-shadow(rgba(0, 0, 0, 0.19) 1px 2px 2px) drop-shadow(rgba(0, 0, 0, 0.13) 2px 4px 4px);">
+						<div class="metallicSpinner">
+							<div class="metallicss" style="background-color: rgb(128, 128, 128); --metal: silver;"></div>
+						</div>
+					</span>
+				</div>
+				<div class="formBox" id="pokemonBox">
+					<p class="formBoxTitle bold">Pokémon</p>
+					<div id="pokemonTable"></div>
+				</div>
+				<div class="formBox" id="trainerBox">
+					<p class="formBoxTitle bold">Trainer</p>
+					<div id="trainerTable"></div>
+				</div>
+				<div class="formBox" id="energyBox">
+					<p class="formBoxTitle bold">Energy</p>
+					<div id="energyTable"></div>
+				</div>
+				<div class="buttonGroup">
+					<button class="metallicss" id="buttonGenerate">🪄Generate PDF</button>
+				</div>
+			</div>
+			<div id="pdfViewer"><iframe id="pdf"></iframe></div>
+		</div>
+	</body>
+</html>
